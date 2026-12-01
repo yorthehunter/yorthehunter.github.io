@@ -12,6 +12,7 @@ const stories = [
   {
     eyebrow: "Leading and scaling product design at Tive",
     title: "Scaling design judgment, not just design output",
+    result: "Design review prep down from about an hour to about ten minutes",
     tags: ["Team leadership", "Operating Model", "Enterprise platform"],
     image: tiveLogo,
     alt: "Tive logo",
@@ -21,6 +22,7 @@ const stories = [
   {
     eyebrow: "Meeting members where they are, on web and mobile",
     title: "Designing a personalized home screen at Modern Health",
+    result: "+25% more members came back, and +20% went 2+ pages deep",
     tags: ["Personalization", "Modular design", "Cross-platform"],
     image: personalizedHome,
     alt: "The redesigned Modern Health home screen on a laptop and a phone, with a For You list of next steps and Your 1:1 Care.",
@@ -28,8 +30,9 @@ const stories = [
     cta: { label: "Read the Case Study", href: `${base}/work/personalized-home`, external: false },
   },
   {
-    eyebrow: "Growing adoption across 9 product teams at Stitch Fix",
+    eyebrow: "Creating the design system for the customer experience at Stitch Fix",
     title: "Introducing the Mode Design System",
+    result: "Adopted by 9 product teams",
     tags: ["Design systems", "Governance", "Enterprise platform"],
     image: modeDS,
     alt: "Collage of the Mode Design System library in Figma: the file browser with Foundational Notions, Kufak patterns, and Helper components, plus a card component spec and a design review thread.",
@@ -43,6 +46,7 @@ const stories = [
   {
     eyebrow: "Launching global navigation in the design system at Modern Health",
     title: "One navigation system, globally adopted",
+    result: "7 surfaces on one system, and +35% navigation clickthroughs",
     tags: ["Design systems", "Cross-platform", "Engineering partnership"],
     image: globalNav,
     alt: "Before and after: seven different navigation bars on the left, and one responsive navigation system on the right.",
@@ -85,6 +89,7 @@ const stories = [
           <p class="mono">{story.eyebrow}</p>
           <h3 class="display">{story.title}</h3>
         </a>
+        <p class="result">{story.result}</p>
         <ul class="chips">
           {story.tags.map((tag) => (
             <li class="chip">{tag}</li>
@@ -157,6 +162,12 @@ const stories = [
 
   .heading h3 {
     font-size: var(--fs-headline);
+  }
+
+  /* The headline result, so the card shows an outcome before the click. */
+  .result {
+    color: var(--accent-text);
+    font-weight: 700;
   }
 
   .chips {
