@@ -1,0 +1,145 @@
+---
+// Loads Umami and reports the events that show whether the portfolio is working:
+//   case-study      a link into a case study (props: target, from, location, label)
+//   resume          a resume link
+//   linkedin        a LinkedIn link
+//   medium          a Medium link
+//   email           a mailto link
+//   outbound        any other external link (props: url)
+//   jump            an in-page link, like "My Work" or a case study section tab
+//   scroll-depth    25 / 50 / 75 / 100% of the page reached, once each per visit
+//   section-reached a case study section scrolled into view, once each per visit
+// Every event carries `page`, so each one can be filtered by where it happened.
+import { umamiWebsiteId, umamiDomains } from "../data/analytics";
+
+const enabled = import.meta.env.PROD && umamiWebsiteId !== "";
+---
+
+{enabled && (
+  <script
+    is:inline
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id={umamiWebsiteId}
+    data-domains={umamiDomains}
+  ></script>
+)}
+
+<script>
+  type EventData = Record<string, string | number>;
+
+  const page = location.pathname.replace(/\/+$/, "") || "/";
+
+  function track(event: string, data: EventData) {
+    const umami = (window as { umami?: { track: (e: string, d: EventData) => void } }).umami;
+    if (umami && typeof umami.track === "function") umami.track(event, { page, ...data });
+  }
+
+  // Which part of the page a link sits in: the nearest section, header, footer or nav.
+  function locationOf(el: Element): string {
+    const area = el.closest("header, footer, nav, section, [id]");
+    if (!area) return "body";
+    return area.id || area.classList[0] || area.tagName.toLowerCase();
+  }
+
+  function labelOf(a: HTMLAnchorElement): string {
+    const text = (a.textContent || a.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
+    if (text) return text.slice(0, 80);
+    // Image-only links (card thumbnails) have no text.
+    return a.querySelector("img, picture, svg") ? "(image)" : "";
+  }
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      const target = e.target as Element | null;
+      const a = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.classList.contains("skip-link")) return;
+
+      const raw = a.getAttribute("href") || "";
+      const base = { location: locationOf(a), label: labelOf(a) };
+
+      if (raw.startsWith("mailto:")) return track("email", base);
+
+      let url: URL;
+      try {
+        url = new URL(a.href, location.href);
+      } catch {
+        return;
+      }
+
+      if (url.origin === location.origin) {
+        const path = url.pathname.replace(/\/+$/, "") || "/";
+        if (path === page && url.hash) return track("jump", { ...base, target: url.hash.slice(1) });
+        const caseStudy = path.match(/\/work\/([^/]+)$/);
+        if (caseStudy) return track("case-study", { ...base, target: caseStudy[1] });
+        if (url.hash) return track("jump", { ...base, target: `${path}${url.hash}` });
+        return;
+      }
+
+      if (url.hostname === "docs.google.com" && url.pathname.includes("/document/")) {
+        return track("resume", base);
+      }
+      if (url.hostname.endsWith("linkedin.com")) return track("linkedin", base);
+      if (url.hostname.endsWith("medium.com")) {
+        // The profile counts as "medium"; a specific article falls through to "outbound".
+        const segments = url.pathname.split("/").filter(Boolean);
+        const isProfile = segments.length === 0 || (segments.length === 1 && segments[0].startsWith("@"));
+        if (isProfile) return track("medium", base);
+      }
+      track("outbound", { ...base, url: `${url.hostname}${url.pathname}`.slice(0, 200) });
+    },
+    { capture: true },
+  );
+
+  // Scroll depth: report each milestone once per page view.
+  const milestones = [25, 50, 75, 100];
+  const reached = new Set<number>();
+  let ticking = false;
+  function checkDepth() {
+    ticking = false;
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - window.innerHeight;
+    const pct = scrollable <= 0 ? 100 : ((window.scrollY + 1) / scrollable) * 100;
+    for (const m of milestones) {
+      if (pct >= m && !reached.has(m)) {
+        reached.add(m);
+        track("scroll-depth", { depth: m });
+      }
+    }
+    if (reached.size === milestones.length) window.removeEventListener("scroll", onScroll);
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(checkDepth);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Case study sections: the sticky section nav lists them by id.
+  const sectionIds = Array.from(document.querySelectorAll<HTMLAnchorElement>(".cs-subnav a[data-section]"))
+    .map((a) => a.dataset.section)
+    .filter((id): id is string => Boolean(id));
+  if (sectionIds.length && "IntersectionObserver" in window) {
+    const seen = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = (entry.target as HTMLElement).id;
+          if (entry.isIntersecting && !seen.has(id)) {
+            seen.add(id);
+            track("section-reached", { section: id, order: sectionIds.indexOf(id) + 1 });
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      // Counts once the section's top passes the upper 60% of the screen.
+      { rootMargin: "0px 0px -40% 0px" },
+    );
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+  }
+</script>
