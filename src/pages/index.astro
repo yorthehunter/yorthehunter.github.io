@@ -21,21 +21,22 @@ const builtUrl = "http://www.getBuilt.com";
 const tiveUrl = "http://www.tive.com";
 ---
 
-<HomeLayout title="Brian Cleveland | Player-Coach Design Leader">
+<HomeLayout title="Brian Cleveland | Principal Product Designer">
   <a class="skip-link" href="#main">Skip to content</a>
   <SiteHeader resumeUrl={resumeUrl} />
   <main id="main">
     <section class="hero">
       <div class="band-content">
         <div class="hero-content">
+          <p class="mono eyebrow">Principal Product Designer · Design Systems Nerd · AI Design Engineer</p>
           <h1 class="hero-title display">
-            <span class="line line-light">I Lead <span class="accent">Design</span></span>
-            <span class="line line-accent">and stay <span class="ink">hands-on</span></span>
+            <span class="line">Systems thinker,</span>
+            <span class="line line-accent-text">Platform designer,</span>
+            <span class="line line-highlight">People advocate</span>
           </h1>
-          <p class="mono eyebrow">Player-coach design leader · 16 years in product design</p>
         </div>
         <p class="intro">
-          Product Design Lead and Manager at <a href={tiveUrl} target="_blank" rel="noopener noreferrer">Tive</a>.
+          Product Design Lead and Manager at <a href={tiveUrl} target="_blank" rel="noopener noreferrer">Tive</a>.<br />
           Previously at <a href={sfUrl} target="_blank" rel="noopener noreferrer">Stitch Fix</a>,
           <a href={mhUrl} target="_blank" rel="noopener noreferrer">Modern Health</a>,
           <a href={builtUrl} target="_blank" rel="noopener noreferrer">Built Technologies</a>,
@@ -139,27 +140,16 @@ const tiveUrl = "http://www.tive.com";
     padding-inline: var(--space-sm);
   }
 
-  .line-light {
-    background: var(--bg);
-    color: var(--fg);
-  }
-
-  .line-light .accent {
+  .line-accent-text {
     color: var(--accent-text);
   }
 
-  .line-accent {
+  .line-highlight {
     background: var(--accent);
     color: var(--on-accent);
   }
 
-  .line-accent .ink {
-    color: var(--color-ink);
-  }
-
-  /* Mobile reads eyebrow first, then headline. Desktop puts it underneath. */
   .eyebrow {
-    order: -1;
     margin-bottom: var(--space-sm);
   }
 
@@ -184,11 +174,6 @@ const tiveUrl = "http://www.tive.com";
   }
 
   @media (min-width: 54rem) {
-    .eyebrow {
-      order: 0;
-      margin-bottom: 0;
-    }
-
     .hero-links :global(.action-link.filled) {
       background: transparent;
       color: var(--fg);

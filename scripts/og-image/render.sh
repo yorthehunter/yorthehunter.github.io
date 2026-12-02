@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Renders scripts/og-image/index.html to a 1200x630 PNG with headless Chrome.
-# Usage: scripts/og-image/render.sh [output.png]   (default: public/og-image-2026.png)
+# Usage: scripts/og-image/render.sh [output.png]   (default: public/og-image-2026-12.png)
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-out="${1:-$root/public/og-image-2026.png}"
+out="${1:-$root/public/og-image-2026-12.png}"
 chrome="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 
 "$chrome" \

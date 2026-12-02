@@ -8,7 +8,7 @@ interface Props {
 }
 
 const defaultDescription =
-  "Player-coach product design leader with 16 years across enterprise platforms, design systems, and design engineering. Brian Cleveland leads product design at Tive while staying hands-on.";
+  "Brian Cleveland is a principal product designer: systems thinker, platform designer, and people advocate. 16 years in product design, now leading design at Tive.";
 
 const { title, description = defaultDescription } = Astro.props;
 
@@ -16,9 +16,9 @@ const { title, description = defaultDescription } = Astro.props;
 const siteBase = new URL(import.meta.env.BASE_URL, Astro.site);
 const canonicalUrl = new URL(Astro.url.pathname, siteBase.origin);
 // New file name (not og-image.png) so link previews that cached the old card refetch it.
-const ogImage = new URL("og-image-2026.png", siteBase);
+const ogImage = new URL("og-image-2026-12.png", siteBase);
 const ogImageAlt =
-  "Brian Cleveland, player-coach design leader with 16 years in product design: I lead design and stay hands-on. Product Design Lead and Manager at Tive.";
+  "Brian Cleveland, principal product designer, design systems nerd and AI design engineer: systems thinker, platform designer, people advocate. Product Design Lead and Manager at Tive.";
 ---
 
 <meta charset="UTF-8" />
