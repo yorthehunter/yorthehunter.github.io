@@ -1,195 +1,289 @@
 ---
+// Selected Work: a two-column grid of cards (one column on small screens).
+// Each card is an image, capability chips, a linked title and a one-line result.
 import { Image } from "astro:assets";
-import ActionLink from "./ActionLink.astro";
-import tiveLogo from "../../assets/images/tive-logo.png";
-import modeDS from "../../assets/images/sample-sf-mode.png";
-import globalNav from "../../assets/images/home-global-nav.png";
-import personalizedHome from "../../assets/images/sample-mh-home.png";
+import type { ImageMetadata } from "astro";
+import tiveAudit from "../../assets/images/work-tive-banner-audit.png";
+import tiveIcons from "../../assets/images/work-tive-icons.png";
+import modeDS from "../../assets/images/work-mode-ds.png";
+import globalNav from "../../assets/images/work-global-nav.png";
+import personalizedHome from "../../assets/images/work-personalized-home.png";
+import semanticColor from "../../assets/images/work-semantic-color.png";
+import colorPalette from "../../assets/images/work-color-palette.png";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-const stories = [
+interface Work {
+  title: string;
+  summary: string;
+  tags: string[];
+  image: ImageMetadata;
+  alt: string;
+  /** CSS object-position: which part of the image the card crop keeps. */
+  position?: string;
+  /** Draws the image inside a rule, for screenshots with a light edge. */
+  framed?: boolean;
+  /** Cards without a write-up yet have no link. */
+  href?: string;
+  external?: boolean;
+}
+
+const works: Work[] = [
   {
-    eyebrow: "Leading and scaling product design at Tive",
-    title: "Scaling design judgment, not just design output",
-    result: "Design review prep down from about an hour to about ten minutes",
-    tags: ["Team leadership", "Operating Model", "Enterprise platform"],
-    image: tiveLogo,
-    alt: "Tive logo",
-    position: "center",
-    cta: { label: "Read the Case Study", href: `${base}/work/tive`, external: false },
+    title: "Leading and scaling product design at Tive",
+    summary:
+      "Scaling design judgment, not just design output, through process and automation, resulting in review prep down from an hour each time to ten minutes",
+    tags: ["AI & Process Design", "Leadership"],
+    image: tiveAudit,
+    alt: "The top of the Banner Message audit. Summary tiles read 61 instances, 42 direct matches, 19 partial matches, 34 minor drift, 27 major drift, 0 exact match, and 24 variations. A panel compares the coded component with the Figma spec line by line: left padding and the dismiss default differ, everything else matches. A second panel lists the worst offenders, such as menus in the action slot, stacked banners, and older alert boxes.",
+    position: "top",
+    framed: true,
+    href: `${base}/work/tive`,
   },
   {
-    eyebrow: "Meeting members where they are, on web and mobile",
-    title: "Designing a personalized home screen at Modern Health",
-    result: "+25% more members came back, and +20% went 2+ pages deep",
-    tags: ["Personalization", "Modular design", "Cross-platform"],
+    title: "Tive Icons",
+    summary: "How an icon scalability problem became a simple Figma plugin solution",
+    tags: ["AI & Process Design", "Design Systems"],
+    image: tiveIcons,
+    alt: "Tive Icons, a Figma plugin for the Foundation Library: Tive's icon sets and every Material Symbol, where the name you see is the name you call in code. A panel shows sensor type, transport mode and location event icons, each with its display name and code name.",
+  },
+  {
+    title: "Introducing the Mode Design System",
+    summary: "The customer UX at Stitch Fix, adopted by 9 product teams",
+    tags: ["Design Systems"],
+    image: modeDS,
+    alt: "Collage of the Mode Design System library at Stitch Fix: the Figma file browser with Foundational Notions, Kufak patterns and Helper components, a return review screen with a design review comment thread, and a card component spec.",
+    position: "left top",
+    href: "https://yorthehunter.medium.com/introducing-the-mode-design-system-b3a64cb916da?sk=7450450ef476290ea72991dc0c0110c8",
+    external: true,
+  },
+  {
+    title: "Launching global navigation at Modern Health",
+    summary: "7 surfaces on one system, and +35% navigation clickthroughs",
+    tags: ["Product Design", "Design Systems"],
+    image: globalNav,
+    alt: "The Modern Health navigation bar at six breakpoints, from full width with a search field and profile name down to a compact bar of icons with a More menu.",
+    position: "left top",
+    href: `${base}/work/global-navigation`,
+  },
+  {
+    title: "Home screen Personalization at Modern Health",
+    summary: "+25% more members came back, and +20% went 2+ pages deep",
+    tags: ["AI & Process Design", "Product Design", "Vision"],
     image: personalizedHome,
     alt: "The redesigned Modern Health home screen on a laptop and a phone, with a For You list of next steps and Your 1:1 Care.",
-    position: "center",
-    cta: { label: "Read the Case Study", href: `${base}/work/personalized-home`, external: false },
+    href: `${base}/work/personalized-home`,
   },
   {
-    eyebrow: "Creating the design system for the customer experience at Stitch Fix",
-    title: "Introducing the Mode Design System",
-    result: "Adopted by 9 product teams",
-    tags: ["Design systems", "Governance", "Enterprise platform"],
-    image: modeDS,
-    alt: "Collage of the Mode Design System library in Figma: the file browser with Foundational Notions, Kufak patterns, and Helper components, plus a card component spec and a design review thread.",
-    position: "center",
-    cta: {
-      label: "Read on Medium",
-      href: "https://yorthehunter.medium.com/introducing-the-mode-design-system-b3a64cb916da?sk=7450450ef476290ea72991dc0c0110c8",
-      external: true,
-    },
+    title: "Semantic Color Tokens in Tive’s Design System",
+    summary: "Bringing semantic color tokens to a live design system",
+    tags: ["AI & Process Design", "Design Systems", "WIP"],
+    image: semanticColor,
+    alt: "Semantic color tokens for Error, Info, Warning and Success. Each row shows swatches for background subtle and strong, text, icon, text on strong, and border strong, labeled with the token name, palette shade and contrast ratio.",
+    position: "left top",
+    href: `${base}/work/semantic-color-tokens`,
   },
   {
-    eyebrow: "Launching global navigation in the design system at Modern Health",
-    title: "One navigation system, globally adopted",
-    result: "7 surfaces on one system, and +35% navigation clickthroughs",
-    tags: ["Design systems", "Cross-platform", "Engineering partnership"],
-    image: globalNav,
-    alt: "Before and after: seven different navigation bars on the left, and one responsive navigation system on the right.",
-    // The design crops this image to its left side.
-    position: "left center",
-    cta: { label: "Read the Case Study", href: `${base}/work/global-navigation`, external: false },
+    title: "Creating an Accessible, Scalable Color Palette",
+    summary: "Helping raise WCAG accessibility coverage of coded components from 50% to 95%.",
+    tags: ["Design Systems"],
+    image: colorPalette,
+    alt: "The blue ramp of the Modern Health palette, from blue-85 to white, with a grid showing which pairs of shades pass WCAG AA, AA large, or AAA contrast.",
+    href: "https://yorthehunter.medium.com/how-we-created-an-accessible-scalable-color-palette-2ae1242abdcb",
+    external: true,
   },
 ];
+
+// Arrow icons are the Figma assets, masked so they take the link color.
+const iconVars = [
+  `--icon-internal:url(${base}/icons/arrow-right-alt.svg)`,
+  `--icon-external:url(${base}/icons/north-east.svg)`,
+].join(";");
 ---
 
-<div class="stories">
-  {stories.map((story) => (
-    <article class="story">
-      {/* The CTA below is the keyboard link; this one is a mouse and touch
-          shortcut to the same place, so it stays out of the tab order. */}
-      <a
-        class="media"
-        href={story.cta.href}
-        target={story.cta.external ? "_blank" : undefined}
-        rel={story.cta.external ? "noopener noreferrer" : undefined}
-        tabindex="-1"
-      >
-        <Image
-          src={story.image}
-          alt={story.alt}
-          widths={[400, 800, 1200]}
-          sizes="(min-width: 54rem) 400px, 100vw"
-          style={`object-position: ${story.position}`}
-          loading="lazy"
-        />
-      </a>
-      <div class="body">
-        <a
-          class="heading"
-          href={story.cta.href}
-          target={story.cta.external ? "_blank" : undefined}
-          rel={story.cta.external ? "noopener noreferrer" : undefined}
-          tabindex="-1"
-        >
-          <p class="mono">{story.eyebrow}</p>
-          <h3 class="display">{story.title}</h3>
-        </a>
-        <p class="result">{story.result}</p>
-        <ul class="chips">
-          {story.tags.map((tag) => (
-            <li class="chip">{tag}</li>
-          ))}
-        </ul>
-        <ActionLink
-          href={story.cta.href}
-          label={story.cta.label}
-          external={story.cta.external}
-        />
-      </div>
-    </article>
-  ))}
-</div>
+<ul class="works" style={iconVars}>
+  {works.map((work) => {
+    const linkAttrs = work.href
+      ? {
+          href: work.href,
+          target: work.external ? "_blank" : undefined,
+          rel: work.external ? "noopener noreferrer" : undefined,
+        }
+      : {};
+    return (
+      <li class="work">
+        {/* The title is the keyboard link; the image is a mouse and touch
+            shortcut to the same place, so it stays out of the tab order. */}
+        {work.href ? (
+          <a class:list={["media", work.framed && "framed"]} {...linkAttrs} tabindex="-1">
+            <Image
+              src={work.image}
+              alt={work.alt}
+              widths={[480, 640, 960, 1280]}
+              sizes="(min-width: 54rem) 620px, 100vw"
+              style={work.position ? `object-position: ${work.position}` : undefined}
+              loading="lazy"
+            />
+          </a>
+        ) : (
+          <div class:list={["media", work.framed && "framed"]}>
+            <Image
+              src={work.image}
+              alt={work.alt}
+              widths={[480, 640, 960, 1280]}
+              sizes="(min-width: 54rem) 620px, 100vw"
+              style={work.position ? `object-position: ${work.position}` : undefined}
+              loading="lazy"
+            />
+          </div>
+        )}
+        <div class="body">
+          <ul class="chips" aria-label="Topics">
+            {work.tags.map((tag) => (
+              <li class="chip">{tag}</li>
+            ))}
+          </ul>
+          <h3 class="title">
+            {work.href ? (
+              <a class="title-link" {...linkAttrs}>
+                <span>{work.title}</span>
+                <span
+                  class:list={["icon", work.external ? "icon-external" : "icon-internal"]}
+                  aria-hidden="true"
+                ></span>
+              </a>
+            ) : (
+              <span class="title-link">{work.title}</span>
+            )}
+          </h3>
+          <p class="summary">{work.summary}</p>
+        </div>
+      </li>
+    );
+  })}
+</ul>
 
 <style>
-  .stories {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-  }
-
-  .story {
+  .works {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-lg);
-    padding-bottom: var(--space-lg);
-    border-bottom: 2px solid var(--line);
+    align-items: start;
   }
 
-  /* Image: 400 x 280 on desktop, full width at the same ratio when stacked. */
+  .work {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  /* 620 x 364 in the design. */
   .media {
     display: block;
-    aspect-ratio: 10 / 7;
-    border: 4px solid var(--line);
+    aspect-ratio: 620 / 364;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--line) 10%, transparent);
     overflow: hidden;
-    transition: border-color 0.15s;
+  }
+
+  .media.framed {
+    border: 4px solid var(--line);
   }
 
   .media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.3s ease;
   }
 
-  .media:hover {
-    border-color: var(--accent-text);
+  @media (prefers-reduced-motion: no-preference) {
+    a.media:hover img {
+      transform: scale(1.02);
+    }
   }
 
   .body {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-md);
     min-width: 0;
-  }
-
-  .heading {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-
-  .heading:hover {
-    color: var(--accent-text);
-  }
-
-  .heading h3 {
-    font-size: var(--fs-headline);
-  }
-
-  /* The headline result, so the card shows an outcome before the click. */
-  .result {
-    color: var(--accent-text);
-    font-weight: 700;
   }
 
   .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-md);
+    gap: 4px;
   }
 
   .chip {
-    padding: var(--space-xs);
-    background: var(--subdued);
-    font-family: var(--font-mono);
-    font-size: var(--fs-chip);
-    line-height: 1.4;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--line) 30%, transparent);
+    color: var(--fg);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 16px;
     letter-spacing: 1px;
     text-transform: uppercase;
+    font-feature-settings: "salt" 1, "ss02" 1;
   }
 
+  .title {
+    margin: 0;
+  }
+
+  /* Inline, so the arrow stays beside the last word when the title wraps.
+     The padding keeps the link at least 48px tall, as in the design. */
+  .title-link {
+    display: inline-block;
+    padding-block: 10px;
+    color: var(--accent-text);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  a.title-link:hover span:first-child,
+  .work:has(a.media:hover) a.title-link span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-inline-start: var(--space-sm);
+    vertical-align: middle;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  .icon-internal {
+    --icon: var(--icon-internal);
+  }
+
+  .icon-external {
+    --icon: var(--icon-external);
+  }
+
+  .summary {
+    font-family: var(--font-ui);
+    font-weight: 300;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+  }
+
+
   @media (min-width: 54rem) {
-    .story {
-      grid-template-columns: minmax(0, min(25rem, 38%)) minmax(0, 1fr);
-      align-items: start;
+    .works {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

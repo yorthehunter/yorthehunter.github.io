@@ -1,24 +1,12 @@
 ---
 import HomeLayout from "../layouts/HomeLayout.astro";
 import SiteHeader from "../components/home/SiteHeader.astro";
-import ActionLink from "../components/home/ActionLink.astro";
 import SectionHeading from "../components/home/SectionHeading.astro";
-import Strengths from "../components/home/Strengths.astro";
 import FeaturedWork from "../components/home/FeaturedWork.astro";
-import QuickLooks from "../components/home/QuickLooks.astro";
-import MoreWorkList from "../components/home/MoreWorkList.astro";
 import Career from "../components/home/Career.astro";
 import HowILead from "../components/home/HowILead.astro";
 import Contact from "../components/home/Contact.astro";
 import { resumeUrl, linkedinUrl, mediumUrl } from "../data/site-links";
-
-const mhUrl = "https://www.modernhealth.com/";
-const anomalieUrl =
-  "https://www.retaildive.com/news/davids-bridal-acquires-custom-wedding-dress-startup-anomalie/623973/";
-const sfUrl = "https://www.stitchfix.com/";
-const modClothUrl = "http://www.modcloth.com";
-const builtUrl = "http://www.getBuilt.com";
-const tiveUrl = "http://www.tive.com";
 ---
 
 <HomeLayout title="Brian Cleveland | Principal Product Designer">
@@ -27,42 +15,28 @@ const tiveUrl = "http://www.tive.com";
   <main id="main">
     <section class="hero">
       <div class="band-content">
-        <div class="hero-content">
-          <p class="mono eyebrow">Principal Product Designer · Design Systems Nerd · AI Design Engineer</p>
-          <h1 class="hero-title display">
-            <span class="line">Systems thinker,</span>
-            <span class="line line-accent-text">Platform designer,</span>
-            <span class="line line-highlight">People advocate</span>
-          </h1>
+        <h1 class="hero-title">
+          Making complex experiences <span class="accent">clear, human, and inclusive</span>
+        </h1>
+        <div class="intro">
+          <p>
+            Principal product designer with 16 years of experience in B2B enterprise software,
+            construction ERP, healthcare, and direct to consumer fashion products and services;
+            expertise in personalization, design systems, AI-assisted design and development, and
+            cross-functional collaboration.
+          </p>
+          <p>Tive, Stitch Fix, Modern Health, Built Technologies, Anomalie, ModCloth</p>
         </div>
-        <p class="intro">
-          Product Design Lead and Manager at <a href={tiveUrl} target="_blank" rel="noopener noreferrer">Tive</a>.<br />
-          Previously at <a href={sfUrl} target="_blank" rel="noopener noreferrer">Stitch Fix</a>,
-          <a href={mhUrl} target="_blank" rel="noopener noreferrer">Modern Health</a>,
-          <a href={builtUrl} target="_blank" rel="noopener noreferrer">Built Technologies</a>,
-          <a href={anomalieUrl} target="_blank" rel="noopener noreferrer">Anomalie</a>, and
-          <a href={modClothUrl} target="_blank" rel="noopener noreferrer">ModCloth</a>.
-        </p>
-        <ul class="hero-links">
-          <li><ActionLink href="#my-work" label="My Work" variant="filled" /></li>
-          <li><ActionLink href={resumeUrl} label="My Resume" external /></li>
-          <li><ActionLink href={linkedinUrl} label="LinkedIn" external /></li>
-          <li><ActionLink href={mediumUrl} label="Medium" external /></li>
-        </ul>
       </div>
     </section>
 
-    <Strengths />
-
-    <section class="band" id="my-work">
+    <section class="selected-work" id="my-work">
       <div class="band-content">
         <SectionHeading
-          title="Work"
-          description="examples of the product and systems work that shaped how I lead today"
+          title="Selected Work"
+          description="examples of the product, systems, and AI work that shaped how I Design today"
         />
         <FeaturedWork />
-        <QuickLooks />
-        <MoreWorkList />
       </div>
     </section>
 
@@ -115,73 +89,40 @@ const tiveUrl = "http://www.tive.com";
     }
   }
 
-  /* The header's bottom rule already separates the hero from the page. */
-  .hero {
-    border-top: 0;
+  /* Hero, Selected Work and Career read as one dark page: 64px between the
+     hero's parts and 124px between sections, as in the design. */
+  .hero .band-content {
+    gap: var(--space-xl);
+    padding-top: var(--space-xl);
+    padding-bottom: 0;
   }
 
-  .hero-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+  .selected-work .band-content {
+    gap: var(--space-xl);
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
   }
 
   .hero-title {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-xs);
-    font-size: var(--fs-display);
+    max-width: 80rem;
+    font-family: var(--font-ui);
+    font-weight: 900;
+    font-size: var(--fs-hero);
+    line-height: 0.9;
   }
 
-  /* Each line is a block that hugs its words, and wraps with them. */
-  .line {
-    display: block;
-    padding-inline: var(--space-sm);
-  }
-
-  .line-accent-text {
+  .accent {
     color: var(--accent-text);
   }
 
-  .line-highlight {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-
-  .eyebrow {
-    margin-bottom: var(--space-sm);
-  }
-
   .intro {
-    max-width: 61rem;
-  }
-
-  .intro a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
-
-  .intro a:hover {
-    text-decoration-thickness: 3px;
-  }
-
-  .hero-links {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-  }
-
-  @media (min-width: 54rem) {
-    .hero-links :global(.action-link.filled) {
-      background: transparent;
-      color: var(--fg);
-    }
-
-    .hero-links :global(.action-link.filled:hover) {
-      background: var(--fg);
-      color: var(--bg);
-    }
+    flex-direction: column;
+    gap: 1.4em;
+    max-width: 60rem; /* 960px in the design */
+    font-family: var(--font-ui);
+    font-weight: 300;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
   }
 </style>

@@ -8,7 +8,7 @@ const { title, description } = Astro.props;
 ---
 
 <div class="section-heading">
-  <h2 class="title display" data-reveal><span>{title}</span></h2>
+  <h2 class="title" data-reveal><span>{title}</span></h2>
   <p class="mono">{description}</p>
 </div>
 
@@ -24,13 +24,15 @@ const { title, description } = Astro.props;
 
   /* The title is a solid block that hugs the word, and wraps with it. */
   .title {
-    font-size: var(--fs-title);
-    line-height: 1.1;
+    font-family: var(--font-ui);
+    font-weight: 900;
+    font-size: var(--fs-section);
+    line-height: 1.2;
   }
 
   .title span {
     display: inline-block;
-    padding-inline: var(--space-sm);
+    padding: var(--space-md) var(--space-sm);
     background: var(--accent);
     color: var(--on-accent);
   }
