@@ -1,6 +1,7 @@
 ---
 // Sticky site header. Desktop: name on the left, links on the right. Below
-// 54rem the links collapse into a menu opened by the hamburger.
+// 70rem the name and links no longer fit on one line, so the links collapse
+// into a menu opened by the hamburger.
 import { linkedinUrl, mediumUrl } from "../../data/site-links";
 
 interface Props {
@@ -87,7 +88,7 @@ const iconVars = [
   }
 
   .name {
-    min-width: 0;
+    flex: none;
     color: var(--fg);
     text-decoration: none;
     font-family: var(--font-ui);
@@ -168,7 +169,7 @@ const iconVars = [
 
 
   /* Mobile: name | hamburger, with the links in a dropdown. */
-  @media (max-width: 53.99rem) {
+  @media (max-width: 69.99rem) {
     .menu {
       display: none;
       position: absolute;
@@ -198,7 +199,7 @@ const iconVars = [
     }
   }
 
-  @media (min-width: 54rem) {
+  @media (min-width: 70rem) {
     .menu-btn {
       display: none;
     }
