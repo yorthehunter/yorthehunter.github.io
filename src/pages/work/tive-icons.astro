@@ -1,0 +1,450 @@
+---
+// A short article rather than a full case study: one reading column, a few
+// image and text splits, and no section nav or summary table.
+import "@fontsource-variable/inter/wght-italic.css";
+import { Image } from "astro:assets";
+import HomeLayout from "../../layouts/HomeLayout.astro";
+import SiteHeader from "../../components/home/SiteHeader.astro";
+import HowILead from "../../components/home/HowILead.astro";
+import Contact from "../../components/home/Contact.astro";
+import { resumeUrl, linkedinUrl, mediumUrl } from "../../data/site-links";
+import heroImage from "../../assets/images/work-tive-icons.png";
+import pluginImage from "../../assets/images/tive-icons-plugin.png";
+import codeImage from "../../assets/images/tive-icons-code.png";
+import setsImage from "../../assets/images/tive-icons-sets.png";
+import batteryImage from "../../assets/images/tive-icons-battery.png";
+
+const stats = [
+  { value: "~110 → 6", label: "Variants in Figma" },
+  { value: "1 day", label: "Idea to published plugin" },
+  { value: "6 → 1", label: "Ways to render an icon" },
+];
+---
+
+<HomeLayout
+  title="Tive Icons: A Custom Plugin for a Specific Need · Brian Cleveland"
+  description="How an icon scalability problem at Tive became a simple Figma plugin, built in a day with Claude Code: one Icon component, and one name from design to code."
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader resumeUrl={resumeUrl} />
+  <main id="main">
+    <article class="article">
+      <h1 class="title">Tive Icons: A Custom Plugin for a Specific Need</h1>
+
+      <ul class="stats">
+        {stats.map((stat) => (
+          <li class="stat">
+            <span class="stat-value">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
+
+      <Image
+        class="hero-image"
+        src={heroImage}
+        alt="Tive Icons, a Figma plugin for the Foundation Library: Tive's icon sets and every Material Symbol, where the name you see is the name you call in code. A panel shows sensor type, transport mode and location event icons, each with its display name and code name."
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 80rem) 1280px, 100vw"
+        loading="eager"
+      />
+
+      <section class="column">
+        <h2>What problem are we solving?</h2>
+        <p class="pull-quote">
+          How do we make sure our icons in design are exactly like our icons in code?
+        </p>
+        <div class="body">
+          <p>
+            Icons are tough. As designers, we're always balancing best practices, brand
+            requirements and speed. It's very easy to let something like "just add an icon" turn
+            into a fragmented experience and a mountain of tech and design debt.
+          </p>
+          <p>
+            <strong>Tive Icons</strong> is a simple Figma plugin: click an icon from our curated icon
+            sets (categories specific to Tive) and get our Icon component whose name is the exact
+            Material Symbol an engineer puts in code.
+          </p>
+          <p>
+            Before it, our Foundation library used a Tive-specific subset of Material Symbols with
+            about 110 sub-components used by 7 wrapper components. Standardizing a new icon was
+            hard, so we found ourselves breaking the system’s rules <em>a lot</em>.
+          </p>
+          <p>
+            I built the plugin in a day with Claude Code, testing each version in our real library
+            and logging every decision along the way. Here are the outcomes.
+          </p>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>One component, one name</h2>
+        <div class="body">
+          <p>
+            Previously, we used wrapper components defined by category (sensors, transport modes,
+            locations), each swapping in a variant with a Material Symbol vector. The wrappers were
+            too hard to maintain and understand; they weren't scalable.
+          </p>
+          <p>
+            My original thought was "what if a Figma property could accept an array of strings?"
+            That way, using the Material Symbols font, it would be easy to curate a Tive icon set by
+            simply selecting an icon by name from the list.
+          </p>
+          <p>
+            But Figma doesn't support arrays of strings as props, nor could we name icons what we
+            wanted. We would be forced to search for “mobile_rotate” when we <em>meant</em> for it
+            to represent “tilt” at Tive.
+          </p>
+        </div>
+        <p class="pull-quote">
+          One Icon component meant a much, much easier time choosing the right icon AND ensuring it
+          meets our system requirements.
+        </p>
+      </section>
+
+      <section class="split media-first">
+        <div class="split-text">
+          <h2>The Icon component</h2>
+          <div class="body">
+            <p>
+              The Icon component is a single text layer with 6 variants: 3 sizes and 2 styles
+              (outlined or filled). Its Name property is any symbol name, typed as text. Type
+              local_shipping and the font draws a truck.
+            </p>
+            <p>
+              So the plugin stopped picking glyph components and started setting <code>Name</code>.
+              That made the full catalog possible, and the plugin grew to three tabs:
+            </p>
+            <ul>
+              <li><strong>Tive sets:</strong> icons grouped by what they mean to us.</li>
+              <li>
+                <strong>All symbols:</strong> all 3,946 Material Symbols, searchable by name, tag and
+                category.
+              </li>
+              <li><strong>Manage sets:</strong> add, rename and reorder the sets.</li>
+            </ul>
+          </div>
+          <p class="pull-quote">
+            We no longer needed to have different components to represent each set, nor did we risk
+            importing random glyphs throughout our designs. We simplified the decision-making.
+          </p>
+        </div>
+        <Image
+          class="split-media"
+          src={pluginImage}
+          alt="The Tive Icons plugin panel: a search field, size options of 24, 20 and 16, an Outlined checkbox, and tabs for Tive sets, All symbols and Manage sets. The Tive sets tab lists Sensor types, such as Temperature (device_thermostat), Humidity (water_drop) and Tilt (mobile_rotate), then Transport modes: Road (local_shipping), Ocean (directions_boat), Air (flight) and Rail (train). Each set has Copy code and Insert all links."
+          widths={[536, 800]}
+          sizes="(min-width: 54rem) 536px, 100vw"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="split">
+        <div class="split-text">
+          <h2>The code side</h2>
+          <div class="body">
+            <p>
+              We want our Figma designs as closely aligned to the code as is reasonable. The decision
+              to keep the Material Symbols name exposed was purposeful: anyone viewing the icon in Dev
+              Mode can reference the exact name of the glyph without additional documentation or
+              error-prone judgment.
+            </p>
+            <p>
+              The plugin also copies any set as the TypeScript constant engineers use, so a whole set
+              moves to code in one paste.
+            </p>
+          </div>
+        </div>
+        <Image
+          class="split-media"
+          src={codeImage}
+          alt="A success banner with a check icon selected in Figma. The inspect panel shows its text color, color/green/50, and its text content, check_circle: the icon's Material Symbol name."
+          widths={[536, 905]}
+          sizes="(min-width: 54rem) 536px, 100vw"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="column">
+        <h2>A dead-simple, scalable icon library</h2>
+        <div class="body">
+          <p>
+            The curated sets aren't stored in the plugin. They're a component in the Foundation
+            library called Icon Sets: one frame per set, each holding Icon instances named by
+            meaning.
+          </p>
+          <p>
+            To update the curated Tive icon sets, you'd open the Foundation file, use the plugin's
+            Manage sets tab to add icons or whole sets, save, and publish the library. Every file
+            gets the change, and nobody has to ship a new version of the plugin.
+          </p>
+        </div>
+        <Image
+          src={setsImage}
+          alt="The System icons set (SYSTEM_ICONS) in the Icon Sets component: 43 icons, each labeled with its meaning and its symbol name, such as collapseBack (chevron_left), dismiss (close), openInNewTab (open_in_new) and loading (progress_activity)."
+          widths={[784]}
+          sizes="(min-width: 50rem) 784px, 100vw"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="column">
+        <h2>What real use caught</h2>
+        <div class="body">
+          <p>
+            Three problems only showed up when we used the plugin with the real font and the real
+            library:
+          </p>
+          <ul>
+            <li>
+              The font. Figma doesn't host the Material Symbols font. Without it, nobody can set an
+              icon's Name, with the plugin or by hand. We added it as a Tive organization font.
+            </li>
+            <li>
+              Search. "truck" didn't find local_shipping at first. Our symbol list kept only 12 of
+              Google's search tags per icon, cut alphabetically, so "truck" was dropped. Now it
+              keeps every tag.
+            </li>
+            <li>
+              The empty battery. Icons are filled by default, and a filled battery_android_0 looks
+              full. Set items can now be marked always outlined.
+            </li>
+          </ul>
+        </div>
+        <Image
+          src={batteryImage}
+          alt="The Battery levels set, an ordered list: battery_android_0 drawn as an empty outline, then battery_android_2, 4 and 5 partly filled, and battery_android_full."
+          widths={[784]}
+          sizes="(min-width: 50rem) 784px, 100vw"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="column">
+        <h2>Shipping it</h2>
+        <div class="body">
+          <p>
+            Before release, we added a ninth set, System icons, with 43 icons. We also rewrote the
+            Foundation icon docs to focus on best practices. The docs now show a live Icon Sets
+            instance, so they update whenever the sets do.
+          </p>
+          <p>
+            Within 24 hours of starting, the Tive Icons plugin was published to the Tive org, shared,
+            and announced. Design started using the plugin right away.
+          </p>
+          <p>
+            The next step has been started: an audit of our codebase shows 6 distinct ways to render
+            an icon, which can be consolidated to one, impacting ~700 rendered icons in ~270 files.
+          </p>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>How it was done in one day</h2>
+        <div class="body">
+          <p>I made the decisions; Claude Code did most of the building.</p>
+          <ul>
+            <li>
+              Me: set the goal, chose the icons in each set and what they're called, picked between
+              options at each step, tested every version in Figma, and published the library and the
+              plugin.
+            </li>
+            <li>
+              Claude Code: read our Foundation file through Figma's connector, wrote the plugin and
+              its tests, built the Icon Sets component and the new docs page in Figma, and kept the
+              decision log this article is drawn from.
+            </li>
+          </ul>
+          <p>
+            It was fast because each loop was short: Claude built, I tested in Figma, and we fixed
+            what I found before moving on.
+          </p>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>What the process taught me</h2>
+        <div class="body">
+          <ul>
+            <li>
+              <strong>Use one name from design to code.</strong> If the layer says local_shipping,
+              nobody has to translate.
+            </li>
+            <li>
+              <strong>Keep content in the library, not the tool.</strong> Sets are design decisions, so
+              they're published like other design decisions. Adding an icon to a set should be as easy
+              as publishing a variant to a component.
+            </li>
+            <li>
+              <strong>Test with the real font and library early.</strong> All three bugs above were
+              invisible in a mock.
+            </li>
+            <li>
+              <strong>Keep a decision log (but let Claude help).</strong> Specifically asking Claude to
+              document decisions helped share context, keep a historical account, and write this
+              article.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </article>
+
+    <HowILead />
+    <Contact resumeUrl={resumeUrl} linkedinUrl={linkedinUrl} mediumUrl={mediumUrl} />
+  </main>
+</HomeLayout>
+
+<style>
+  .article {
+    /* Article type scale, desktop sizes from the design. */
+    --fs-article-h2: clamp(1.625rem, 1.4167rem + 0.9259vi, 2.25rem); /* 26 -> 36 */
+    --fs-article-body: clamp(1.125rem, 1.0625rem + 0.2778vi, 1.3125rem); /* 18 -> 21 */
+    --fs-pull-quote: clamp(1.5rem, 1.25rem + 1.1111vi, 1.875rem); /* 24 -> 30 */
+    --column: 50rem; /* the 800px reading column */
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--gutter) var(--space-2xl);
+    font-family: var(--font-ui);
+  }
+
+  .title {
+    font-weight: 900;
+    font-size: var(--fs-title);
+    line-height: 1;
+  }
+
+  /* Three outcome tiles, centered in the reading column. */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-md);
+    width: 100%;
+    max-width: var(--column);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 131px;
+    padding: var(--space-md);
+    border-top: 1px solid var(--accent);
+    background: color-mix(in srgb, var(--line) 10%, transparent);
+  }
+
+  .stat-value {
+    font-weight: 900;
+    font-size: var(--fs-section);
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-weight: 300;
+    font-size: var(--fs-article-body);
+    line-height: 1.43;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+  }
+
+  h2 {
+    font-weight: 900;
+    font-size: var(--fs-article-h2);
+    line-height: 1.1;
+  }
+
+  /* A single centered column. */
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: var(--column);
+    margin-inline: auto;
+  }
+
+  .column :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .body {
+    font-weight: 400;
+    font-size: var(--fs-article-body);
+    line-height: 1.43;
+    letter-spacing: -0.02em;
+  }
+
+  .body > * + * {
+    margin-top: 1.15em;
+  }
+
+  .body ul {
+    list-style: disc;
+    padding-left: 1.5em;
+  }
+
+  .body strong {
+    font-weight: 700;
+  }
+
+  .body code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .pull-quote {
+    padding-block: var(--space-md);
+    border-block: 1px solid var(--accent);
+    font-weight: 300;
+    font-size: var(--fs-pull-quote);
+    line-height: 1.2;
+    letter-spacing: -0.067em;
+  }
+
+  /* Text beside an image: 704px and 536px across the full 1280px width. */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  .split-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .split :global(.split-media) {
+    width: 100%;
+    max-width: 33.5rem;
+    height: auto;
+  }
+
+  @media (min-width: 54rem) {
+    .split {
+      grid-template-columns: minmax(0, 704fr) minmax(0, 536fr);
+    }
+
+    /* The image sits on the left, but the heading still comes first when read. */
+    .split.media-first {
+      grid-template-columns: minmax(0, 536fr) minmax(0, 704fr);
+    }
+
+    .split.media-first :global(.split-media) {
+      grid-row: 1;
+      grid-column: 1;
+    }
+  }
+</style>
