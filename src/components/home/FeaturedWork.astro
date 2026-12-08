@@ -21,8 +21,6 @@ interface Work {
   alt: string;
   /** CSS object-position: which part of the image the card crop keeps. */
   position?: string;
-  /** Draws the image inside a rule, for screenshots with a light edge. */
-  framed?: boolean;
   /** Cards without a write-up yet have no link. */
   href?: string;
   external?: boolean;
@@ -37,7 +35,6 @@ const works: Work[] = [
     image: tiveAudit,
     alt: "The top of the Banner Message audit. Summary tiles read 61 instances, 42 direct matches, 19 partial matches, 34 minor drift, 27 major drift, 0 exact match, and 24 variations. A panel compares the coded component with the Figma spec line by line: left padding and the dismiss default differ, everything else matches. A second panel lists the worst offenders, such as menus in the action slot, stacked banners, and older alert boxes.",
     position: "top",
-    framed: true,
     href: `${base}/work/tive`,
   },
   {
@@ -117,7 +114,7 @@ const iconVars = [
         {/* The title is the keyboard link; the image is a mouse and touch
             shortcut to the same place, so it stays out of the tab order. */}
         {work.href ? (
-          <a class:list={["media", work.framed && "framed"]} {...linkAttrs} tabindex="-1">
+          <a class="media" {...linkAttrs} tabindex="-1">
             <Image
               src={work.image}
               alt={work.alt}
@@ -128,7 +125,7 @@ const iconVars = [
             />
           </a>
         ) : (
-          <div class:list={["media", work.framed && "framed"]}>
+          <div class="media">
             <Image
               src={work.image}
               alt={work.alt}
@@ -187,10 +184,6 @@ const iconVars = [
     border-radius: 6px;
     background: color-mix(in srgb, var(--line) 10%, transparent);
     overflow: hidden;
-  }
-
-  .media.framed {
-    border: 4px solid var(--line);
   }
 
   .media img {

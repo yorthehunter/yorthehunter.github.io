@@ -18,10 +18,18 @@ const { title, description } = Astro.props;
 <!doctype html>
 <html lang="en" class="dark">
   <head>
-    <!-- The design is dark only: the html.dark tokens below are the live theme. -->
     <SiteHead title={title} description={description} />
-    <!-- Marks that JavaScript is running, so scroll reveals can hide content first. -->
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <!-- Dark is the default theme (it is on the html element, so it holds
+         without JavaScript). A saved choice from the header toggle is applied
+         before first paint to avoid a flash. -->
+    <script is:inline>
+      (function () {
+        document.documentElement.classList.add("js");
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        document.documentElement.classList.toggle("dark", theme !== "light");
+      })();
+    </script>
   </head>
   <body>
     <slot />
