@@ -30,7 +30,10 @@ const stats = [
   <SiteHeader resumeUrl={resumeUrl} />
   <main id="main">
     <article class="article">
-      <h1 class="title">Tive Icons: A Custom Plugin for a Specific Need</h1>
+      <header class="heading">
+        <h1 class="title">Tive Icons: A Custom Plugin for a Specific Need</h1>
+        <p class="subtitle">Scalable Tive icons in a Figma plugin in 24 hours</p>
+      </header>
 
       <ul class="stats">
         {stats.map((stat) => (
@@ -320,10 +323,24 @@ const stats = [
     font-family: var(--font-ui);
   }
 
+  /* Title and subtitle sit close together, apart from the stats below. */
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
   .title {
     font-weight: 900;
     font-size: var(--fs-title);
     line-height: 1;
+  }
+
+  .subtitle {
+    font-weight: 300;
+    font-size: var(--fs-pull-quote);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   /* Three outcome tiles, centered in the reading column. */
