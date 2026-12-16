@@ -5,6 +5,7 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import tiveAudit from "../../assets/images/work-tive-banner-audit.png";
 import tiveIcons from "../../assets/images/work-tive-icons.png";
+import tiveObjectBuilder from "../../assets/images/work-tive-object-builder-card-crop.png";
 import modeDS from "../../assets/images/work-mode-ds.png";
 import globalNav from "../../assets/images/work-global-nav.png";
 import personalizedHome from "../../assets/images/work-personalized-home.png";
@@ -46,6 +47,15 @@ const works: Work[] = [
     alt: "Tive Icons, a Figma plugin for the Foundation Library: Tive's icon sets and every Material Symbol, where the name you see is the name you call in code. A panel shows sensor type, transport mode and location event icons, each with its display name and code name.",
 
     href: `${base}/work/tive-icons`,
+  },
+  {
+    title: "Tive Object Builder",
+    summary: "One data object, every UI size, built from the design system",
+    tags: ["AI & Process Design", "Design Systems"],
+    image: tiveObjectBuilder,
+    alt: "Two drawers for the Newark DC 3 location, side by side. On the left, a greyscale wireframe tags each field with its name and priority, such as formattedAddress, P2. On the right, the finished drawer shows the same fields, built from design-system components.",
+    position: "top",
+    href: `${base}/work/tive-object-builder`,
   },
   {
     title: "Introducing the Mode Design System",

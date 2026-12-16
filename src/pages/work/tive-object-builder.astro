@@ -1,0 +1,626 @@
+---
+// A short article rather than a full case study: one reading column, a few
+// image and text splits, and no section nav or summary table. Same structure
+// and styles as tive-icons.astro.
+//
+// Copy comes from notes/case-study-tive-object-builder.md and the Figma deck.
+import "@fontsource-variable/inter/wght-italic.css";
+import { Image } from "astro:assets";
+import HomeLayout from "../../layouts/HomeLayout.astro";
+import SiteHeader from "../../components/home/SiteHeader.astro";
+import HowILead from "../../components/home/HowILead.astro";
+import Contact from "../../components/home/Contact.astro";
+import ZoomImage from "../../components/home/ZoomImage.astro";
+import { resumeUrl, linkedinUrl, mediumUrl } from "../../data/site-links";
+import heroImage from "../../assets/images/work-tive-object-builder.png";
+import problemRouteImage from "../../assets/images/tive-object-builder-problem-route.png";
+import problemTriggersImage from "../../assets/images/tive-object-builder-problem-triggers.png";
+import problemEditImage from "../../assets/images/tive-object-builder-problem-edit.png";
+import conceptImage from "../../assets/images/tive-object-builder-concept.png";
+import manifestImage from "../../assets/images/tive-object-builder-manifest.png";
+import sidebarImage from "../../assets/images/tive-object-builder-sidebar.png";
+import ladderImage from "../../assets/images/tive-object-builder-ladder.png";
+import exportImage from "../../assets/images/tive-object-builder-export.png";
+import figmaImage from "../../assets/images/tive-object-builder-figma.png";
+// The "Web overview" board from the DS trials file: clones of the token, chip,
+// popover, card, row, drawer, modal and page, with the three tall ones cropped.
+// Exported at 1x for now; swap in a 2x export for a sharper zoom. The wireframe
+// board beside it is built to the same 2824x1686 canvas and layout, so the
+// viewer's switch keeps your place when you flip between them.
+import overviewImage from "../../assets/images/tive-object-builder-overview-ds.png";
+import overviewWireframeImage from "../../assets/images/tive-object-builder-overview-wireframe.png";
+
+const stats = [
+  // 24 UI manifests: the public API objects, 3 platform-only ones and 1 beta.
+  { value: "24", label: "Tive objects mapped to UI" },
+  { value: "8", label: "UI sizes per object, token to page" },
+  // Trial 02 took about a dozen Figma runs for one size; Trials 07 and 08 took
+  // one run for all sizes.
+  { value: "~12 → 1", label: "Build runs per design-system mock" },
+];
+---
+
+<HomeLayout
+  title="Tive Object Builder: Designing Objects, Not Screens · Brian Cleveland"
+  description="How Tive's UI manifests became an AI-assisted builder: pick a data object, see it at every UI size from token to page, and export it to Figma built from real design-system components."
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader resumeUrl={resumeUrl} />
+  <main id="main">
+    <article class="article">
+      <header class="heading">
+        <h1 class="title">Tive Object Builder: Designing Objects, Not Screens</h1>
+        <p class="subtitle">
+          An AI-assisted builder that turns one data object into UI at every size, built from the
+          design system
+        </p>
+      </header>
+
+      <ul class="stats">
+        {stats.map((stat) => (
+          <li class="stat">
+            <span class="stat-value">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
+
+      <Image
+        class="hero-image"
+        src={heroImage}
+        alt="The Tive Object Builder open on the Location object, in dark mode. The left sidebar shows the object's name and default icon, where it shows up in the UI, and each displayed field with a Show toggle and a P1, P2 or P3 priority. The right side lists the wireframe sizes, each with a checkbox: Token, Chip, Popover, Row, Card, Drawer, Modal and Page."
+        widths={[640, 960, 1280, 1814]}
+        sizes="(min-width: 80rem) 1280px, 100vw"
+        loading="eager"
+      />
+
+      <section class="column">
+        <h2>What problem are we solving?</h2>
+        <p class="pull-quote">How should one Tive object look everywhere it appears?</p>
+        <div class="body">
+          <p>
+            Translating complex technical requirements into an intuitive experience isn't easy. At
+            Tive, designers were often solving very similar UI problems in completely different
+            ways. The result was engineers building the "new thing" for the Nth time, or designers
+            redesigning within technical constraints.
+          </p>
+          <p>
+            Relational data makes it harder. A Shipment has a Timeline of Events, which can have
+            Comments. How should each of those objects display when nested inside the others?
+          </p>
+          <p>
+            The team: me as design lead, 2 designers testing the tool, and 1 front-end engineer
+            validating the data objects.
+          </p>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>The problem, visualized</h2>
+        <div class="body">
+          <p>
+            Data is often translated straight into text, so the same object looks different from
+            screen to screen. Data-heavy flows don't make it clear which object is which, so users
+            are left to read titles and descriptions carefully.
+          </p>
+          <p>
+            Alert Triggers are a good example. They pack a lot of information into a small space,
+            then show up in a completely different form elsewhere.
+          </p>
+        </div>
+        <div class="problem">
+          <figure class="problem-main">
+            <Image
+              src={problemRouteImage}
+              alt="A shipment's Route panel with two legs. Leg 1 starts at a Boston address and lists pickup verification, scheduled and actual departure dates, an alert preset, driver settings, the primary driver and the carrier (both blurred), the mode and an Opted-In badge. The route ends at a second stop in Maine."
+              widths={[392, 784]}
+              sizes="(min-width: 50rem) 392px, 100vw"
+              loading="lazy"
+            />
+            <figcaption>
+              Data-heavy flows don't clearly tell different data objects apart.
+            </figcaption>
+          </figure>
+          <figure>
+            <Image
+              src={problemTriggersImage}
+              alt="An Alert Triggers column in a table. Each row packs several red pill-shaped chips, such as Temp below 33.8°F, Light and Probe below 35.6°F. Some are cut off at the edge of the cell, and one row ends in a +1 chip."
+              widths={[392, 784]}
+              sizes="(min-width: 50rem) 392px, 100vw"
+              loading="lazy"
+            />
+            <figcaption>Alert Triggers show a lot of info in a small space…</figcaption>
+          </figure>
+          <figure>
+            <Image
+              src={problemEditImage}
+              alt="The same Alert Triggers shown in an edit form: one trigger written as a sentence, Temperature below 44°F after the issue persists for 55 minutes, while at the leg origin and while in transit, with a delete button beside it."
+              widths={[392, 784]}
+              sizes="(min-width: 50rem) 392px, 100vw"
+              loading="lazy"
+            />
+            <figcaption>…but look different from screen to screen.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>The concept</h2>
+        <p class="pull-quote">
+          What if we could generate UI from a data object, plus its context, plus our design-system
+          constraints?
+        </p>
+        <div class="body">
+          <p>
+            The first wireframes were AI's interpretation of a single data object. Those went on to
+            structure real UI, using real data, built from the design system.
+          </p>
+        </div>
+        <Image
+          src={conceptImage}
+          alt="An early version of the builder. Controls pick the object (Alert Preset or Location), a record, and the flow context: Standalone, Nested in a parent or Referenced from a row. List limits are set for Chip, Row and Card. Below, a size ladder starts with a token, a sentence about the Cold Chain – Strict alert preset, and the popover that opens from it."
+          widths={[784, 1035]}
+          sizes="(min-width: 50rem) 784px, 100vw"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="column">
+        <h2>UI manifests</h2>
+        <div class="body">
+          <p>
+            We started from the data, not from Figma. Each Tive object got a "UI manifest", built
+            from the public and internal API docs, that maps every field to what the user sees:
+          </p>
+          <ul>
+            <li><strong>Where it appears:</strong> where the field surfaces in the platform.</li>
+            <li><strong>UI copy:</strong> what the user actually reads.</li>
+            <li>
+              <strong>Example:</strong> a realistic value, as an API call would return it.
+            </li>
+          </ul>
+          <p>
+            Checking the manifests against the live API docs is what made them trustworthy.
+          </p>
+        </div>
+        <Image
+          src={manifestImage}
+          alt="A UI manifest entry for the formattedAddress field of the Location object, marked Displayed. Three columns: Where it appears (the Address row on Location detail, and the second line under the name in the Locations list), UI copy (Address), and Example (a sample address, as an API call would return it)."
+          widths={[784, 900]}
+          sizes="(min-width: 50rem) 784px, 100vw"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="split media-first">
+        <div class="split-text">
+          <h2>The builder</h2>
+          <div class="body">
+            <p>
+              This was the turning point. Once designers could see every size of any object in
+              seconds, everything else built on it.
+            </p>
+            <p>
+              Pick an object and the left sidebar shows every field the UI displays. Designers can:
+            </p>
+            <ul>
+              <li>hide a field, and it drops out of every size at once</li>
+              <li>
+                change a mock value to show any state, like a different location type, whose icon
+                updates everywhere
+              </li>
+              <li>move a field between priorities P1, P2 and P3, which decide what fits at each size</li>
+              <li>
+                switch between Standalone and Nested to see how context changes what's shown
+              </li>
+            </ul>
+          </div>
+        </div>
+        <Image
+          class="split-media"
+          src={sidebarImage}
+          alt="One field in the builder sidebar: nodeType (Type), tagged Sets the icon, with a P1 priority and a Show toggle. Its mock value menu is set to Distribution Center, and below it are icon tiles for each option, such as Warehouse, Consumer Pickup Point, Distribution Center (current), Risk Zone, Airport and Seaport."
+          widths={[536, 800]}
+          sizes="(min-width: 54rem) 536px, 100vw"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="split">
+        <div class="split-text">
+          <h2>Every size, from token to page</h2>
+          <div class="body">
+            <p>
+              The right side is the size ladder: from an inline token to a full page, each one
+              drawn from the same rules. Elements start small and grow, showing how the same data
+              is represented from size to size, and designers can toggle which sizes to visualize
+              and export.
+            </p>
+            <p>
+              Each field is tagged with its priority, so it's clear why it appears in a popover but
+              not in a chip. The wireframes hold some of the logic for presenting data in
+              different contexts.
+            </p>
+          </div>
+          <p class="pull-quote">A designer edits a rule, not a screen.</p>
+        </div>
+        <Image
+          class="split-media"
+          src={ladderImage}
+          alt="The builder's Location wireframes. Checkboxes switch each size on or off. The Token shows a sentence about a shipment departing from Newark DC 3, the Chip shows it in a select field, and the Popover opens from it with the address, source, type, labels and alert presets, each tagged with its field and priority."
+          widths={[536, 717]}
+          sizes="(min-width: 54rem) 536px, 100vw"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="overview">
+        <div class="column">
+          <h2>One object, all eight sizes</h2>
+          <div class="body">
+            <p>
+              Here is one Shipment, drawn from the builder's rules at every size. The token shows
+              only a title. By the drawer, modal and page, the same shipment lists its route and
+              each leg. Switch between the greyscale wireframes the builder exports and the same
+              request built with design-system components, or select the image to zoom in.
+            </p>
+          </div>
+        </div>
+        <ZoomImage
+          src={overviewImage}
+          alt="One shipment, SH-2026-0417, built from design-system components at all eight sizes. Across the top, the smaller sizes: a token inside a sentence, a chip in a select field, a popover, a card and a table row. Along the bottom, the larger sizes: a drawer, a modal and a full page. Each of these opens with the shipment's trackers and dates, then its route: a collapsible card for the first leg, Line-haul to port. The bottoms of the three large sizes fade out."
+          caption="Token, chip, popover, card, row, drawer, modal and page, built from one request exported from the builder. The three largest are cropped; each continues with the second route leg."
+          label="Design system"
+          alternate={{
+            label: "Wireframe",
+            src: overviewWireframeImage,
+            alt: "The same shipment, SH-2026-0417, as greyscale wireframes at all eight sizes, laid out like the design-system version. Each size sits in a dashed frame labeled with its name and the priorities it shows, such as P1 to P2. Across the top: a token inside a sentence, a chip in a select field, a popover, a card and a table row. Along the bottom: a drawer, a modal and a full page, each listing the tracker, dates and both route legs, Line-haul to port and Rail to Chicago.",
+            caption: "The same request as the builder exports it: greyscale wireframes, each framed with the priorities it shows. Token, chip, popover, card, row, drawer, modal and page.",
+          }}
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 80rem) 1280px, 100vw"
+        />
+      </section>
+
+      <section class="split media-first">
+        <div class="split-text">
+          <h2>Export to Figma</h2>
+          <div class="body">
+            <p>
+              When it looks right, Export to Figma offers three outputs: design-system mocks,
+              greyscale wireframes, or PNG screenshots.
+            </p>
+            <p>
+              The design-system option builds every selected size in Figma from real Tive
+              components, fully editable and ready to hand off.
+            </p>
+          </div>
+        </div>
+        <Image
+          class="split-media"
+          src={exportImage}
+          alt="The builder's export menu for 6 UI elements of Location: Token, Chip, Popover, Row, Card and Drawer. Below a Figma file field are three options: Design system components, Wireframes and Screenshots, then an Export to Figma button."
+          widths={[536, 550]}
+          sizes="(min-width: 54rem) 536px, 100vw"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="column">
+        <figure>
+          <Image
+            src={figmaImage}
+            alt="A Card for Newark DC 3 selected in Figma, built from the design system's Card component. The card shows the address, labels such as Cold Chain, Pharma and Dock 4, and alert presets. The properties panel lists Header icon, Title, Action menu and Subtitle toggles."
+            widths={[710, 1420]}
+            sizes="(min-width: 50rem) 710px, 100vw"
+            loading="lazy"
+          />
+          <figcaption>Built with real design-system components and fully editable.</figcaption>
+        </figure>
+      </section>
+
+      <section class="column">
+        <h2>What the trials caught</h2>
+        <div class="body">
+          <p>
+            Building real objects in Figma showed exactly where the design system wasn't ready.
+            Across the trials, every gap was logged and handed to the system as a proposal rather
+            than patched by hand. A few examples:
+          </p>
+          <ul>
+            <li>no component for a simple label and value pair</li>
+            <li>no place for an object's icon in drawers, modals and page headers</li>
+            <li>no pattern for a sensor reading (value, unit and icon)</li>
+          </ul>
+          <p>
+            The trials also got faster. The first design-system mock took about a dozen build runs
+            for one size. By the last two, a request exported from the builder became every size
+            in a single run.
+          </p>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>How it was done</h2>
+        <div class="body">
+          <p>I made the decisions, and Claude did most of the building.</p>
+          <ul>
+            <li>
+              Me: framed the problem, chose what each object shows and at which size, set the
+              design-system rules (filled icons, Edit by default, no Delete), tested every version,
+              and decided what to cut.
+            </li>
+            <li>
+              Claude: read the API docs and platform code to draft the manifests, built the
+              builder, ran the Figma trials, and kept the decision and gap logs this page is drawn
+              from.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>What's next</h2>
+        <div class="body">
+          <ul>
+            <li>Designers are pressure-testing the tool on real tickets.</li>
+            <li>
+              The UI results have already led to design-system improvements and new components,
+              which are documented and tracked.
+            </li>
+            <li>
+              Design and engineering will check the results to make sure they're 100% accurate to
+              the design system.
+            </li>
+          </ul>
+        </div>
+        <p class="pull-quote">
+          Designers can now interpret, manipulate and generate data objects as different UI
+          components, all backed by the design system.
+        </p>
+      </section>
+
+      <section class="column">
+        <h2>What the process taught me</h2>
+        <div class="body">
+          <ul>
+            <li>
+              <strong>Start from the data, not the screen.</strong> Rules you can check against the
+              API are easier to trust.
+            </li>
+            <li>
+              <strong>Rules before pixels.</strong> Sizes, priorities and list limits did more than
+              any single mock.
+            </li>
+            <li>
+              <strong>Build the tool early.</strong> The builder was the turning point: it made every
+              later step faster.
+            </li>
+            <li>
+              <strong>Log the gaps, don't patch them.</strong> Each workaround became a clear request
+              for the design system.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </article>
+
+    <HowILead />
+    <Contact resumeUrl={resumeUrl} linkedinUrl={linkedinUrl} mediumUrl={mediumUrl} />
+  </main>
+</HomeLayout>
+
+<style>
+  .article {
+    /* Article type scale, desktop sizes from the design. */
+    --fs-article-h2: clamp(1.625rem, 1.4167rem + 0.9259vi, 2.25rem); /* 26 -> 36 */
+    --fs-article-body: clamp(1.125rem, 1.0625rem + 0.2778vi, 1.3125rem); /* 18 -> 21 */
+    --fs-pull-quote: clamp(1.5rem, 1.25rem + 1.1111vi, 1.875rem); /* 24 -> 30 */
+    --column: 50rem; /* the 800px reading column */
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--gutter) var(--space-2xl);
+    font-family: var(--font-ui);
+  }
+
+  /* Title and subtitle sit close together, apart from the stats below. */
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .title {
+    font-weight: 900;
+    font-size: var(--fs-title);
+    line-height: 1;
+  }
+
+  .subtitle {
+    font-weight: 300;
+    font-size: var(--fs-pull-quote);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* Three outcome tiles, centered in the reading column. */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-md);
+    width: 100%;
+    max-width: var(--column);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 131px;
+    padding: var(--space-md);
+    border-top: 1px solid var(--accent);
+    background: color-mix(in srgb, var(--line) 10%, transparent);
+  }
+
+  .stat-value {
+    font-weight: 900;
+    font-size: var(--fs-section);
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-weight: 300;
+    font-size: var(--fs-article-body);
+    line-height: 1.43;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+  }
+
+  h2 {
+    font-weight: 900;
+    font-size: var(--fs-article-h2);
+    line-height: 1.1;
+  }
+
+  /* A single centered column. */
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: var(--column);
+    margin-inline: auto;
+  }
+
+  .column :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .body {
+    font-weight: 400;
+    font-size: var(--fs-article-body);
+    line-height: 1.43;
+    letter-spacing: -0.02em;
+  }
+
+  .body > * + * {
+    margin-top: 1.15em;
+  }
+
+  .body ul {
+    list-style: disc;
+    padding-left: 1.5em;
+  }
+
+  .body strong {
+    font-weight: 700;
+  }
+
+  .body code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .pull-quote {
+    padding-block: var(--space-md);
+    border-block: 1px solid var(--accent);
+    font-weight: 300;
+    font-size: var(--fs-pull-quote);
+    line-height: 1.2;
+    letter-spacing: -0.067em;
+  }
+
+  /* Captions sit under their image, in the body face at a smaller size. */
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  figcaption {
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.43;
+    letter-spacing: -0.02em;
+  }
+
+  /* A wide image that breaks out of the reading column, with a heading above. */
+  .overview {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* The problem figures: the long Route panel beside two Alert Triggers
+     views stacked. One column on small screens. */
+  .problem {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: start;
+  }
+
+  .problem :global(img) {
+    border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    border-radius: 6px;
+  }
+
+  @media (min-width: 50rem) {
+    .problem {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .problem-main {
+      grid-row: span 2;
+    }
+  }
+
+  /* Text beside an image: 704px and 536px across the full 1280px width. */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  .split-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .split :global(.split-media) {
+    width: 100%;
+    max-width: 33.5rem;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  @media (min-width: 54rem) {
+    .split {
+      grid-template-columns: minmax(0, 704fr) minmax(0, 536fr);
+    }
+
+    /* The image sits on the left, but the heading still comes first when read. */
+    .split.media-first {
+      grid-template-columns: minmax(0, 536fr) minmax(0, 704fr);
+    }
+
+    .split.media-first :global(.split-media) {
+      grid-row: 1;
+      grid-column: 1;
+    }
+  }
+</style>
