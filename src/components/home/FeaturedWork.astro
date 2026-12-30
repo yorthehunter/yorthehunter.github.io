@@ -177,7 +177,8 @@ const iconVars = [
   .works {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-lg);
+    /* Rows sit 1.5x further apart than columns. */
+    gap: calc(var(--space-lg) * 1.5) var(--space-lg);
     align-items: start;
   }
 
